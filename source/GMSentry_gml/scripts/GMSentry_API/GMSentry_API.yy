@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMSentry_API",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMSentry_API",
+  "parent":{"name":"GMSentry","path":"folders/GMSentry.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

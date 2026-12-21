@@ -1,0 +1,61 @@
+[gml_api]
+module GMSentry;
+
+// GMSentry: crash and error reports of a finished game, sent to a Sentry server. Not made by Sentry.
+//
+// The library itself is written in GML (scripts/GMSentry). This file has only what GML can't do: catching native crashes
+// (sentry-native, on Windows, macOS, Linux, Android and iOS) and the browser's side (GMSentry.js). Everything here is internal: a game
+// calls the functions sentry_*. All of them take and return only numbers and texts, so GameMaker calls them directly.
+
+// Starts catching crashes. folder: where to keep reports until the next start. hang_ms: 0 = don't watch for a frozen game.
+// 0 = it works, below 0 = it doesn't
+[global, bind = typed_gml]
+function __sentry_native_start(folder : string, hang_ms : real) : real;
+
+[global, bind = typed_gml]
+function __sentry_native_stop() : real;
+
+// What a crash report shall know, as JSON. Kept in memory until the game crashes
+[global, bind = typed_gml]
+function __sentry_native_scope(json : string) : real;
+
+[global, bind = typed_gml]
+function __sentry_native_breadcrumb(json : string) : real;
+
+[global, bind = typed_gml]
+function __sentry_native_clear_breadcrumbs() : real;
+
+// The game is alive (for hang_ms)
+[global, bind = typed_gml]
+function __sentry_native_beat() : real;
+
+// The path of a finished report (native) or its text (browser), "" when there is none
+[global, bind = typed_gml]
+function __sentry_native_next() : string;
+
+// 1: the last run ended while the game was in the background (phones). Ask before __sentry_native_start
+[global, bind = typed_gml]
+function __sentry_native_was_background(folder : string) : real;
+
+// Crashes the game on purpose: null, abort, illegal, stack, throw, objc (Apple), java (Android), js (browser)
+[global, bind = typed_gml]
+function __sentry_native_crash(kind : string) : real;
+
+// 32 random hex digits
+[global, bind = typed_gml]
+function __sentry_native_uuid() : string;
+
+[global, bind = typed_gml]
+function __sentry_native_info() : string;
+
+// Browser only. Sends bytes (base64). last = 1: the page may close right after. Returns a number for __sentry_web_result
+[global, bind = typed_gml]
+function __sentry_web_send(url : string, base64 : string, last : real) : real;
+
+// "" = no answer yet, else "status|X-Sentry-Rate-Limits|Retry-After" (status 0 = no connection)
+[global, bind = typed_gml]
+function __sentry_web_result(id : real) : string;
+
+// What to send when the player closes the page ("" = nothing)
+[global, bind = typed_gml]
+function __sentry_web_goodbye(url : string, text : string) : real;

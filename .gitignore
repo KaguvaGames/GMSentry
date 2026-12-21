@@ -1,0 +1,10 @@
+# build trees
+**/source/out/
+**/source/build/
+output/
+# binaries built by CMake into the extension folder
+source/GMSentry_gml/extensions/GMSentry/*.pdb
+source/GMSentry_gml/extensions/GMSentry/*.lib
+source/GMSentry_gml/extensions/GMSentry/*.exp
+.DS_Store
+_work/

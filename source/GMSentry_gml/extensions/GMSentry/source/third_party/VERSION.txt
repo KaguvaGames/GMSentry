@@ -1,0 +1,6 @@
+sentry-native 0.17.8
+https://github.com/getsentry/sentry-native/releases/tag/0.17.8  (file sentry-native.zip)
+sha256 3040e052b657edbb69401b00b21b31d381d7fbfce33576bd22f3e32f58d89401
+
+Unchanged, but without the parts GMSentry does not build: crashpad, breakpad, benchmark, examples, tests, toolchains, ndk, and
+libunwind's files for processors that GameMaker does not run on.
