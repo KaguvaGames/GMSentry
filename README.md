@@ -68,6 +68,11 @@ The kinds: an error in GML, bad pointer, abort, illegal instruction, C++ excepti
 - Consoles and GX.games are not supported.
 - An older extension is also called GMSentry, and Meseta's `gmlogging-suite` can talk to Sentry too. Both use some of the same function names (`sentry_init`...): don't put two of them in one game.
 
+## Support
+
+GMSentry is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licence
 
 [LICENSE](LICENSE): free, also in games you sell, with one line in the credits. The native library contains sentry-native (MIT) and small libraries: give [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt) with your game.
