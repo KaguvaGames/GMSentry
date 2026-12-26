@@ -26,6 +26,20 @@ try { load_level(_file); } catch (_e) { sentry_capture_exception(_e); }
 
 [On a phone](docs/pictures/demo_phone.png), [in the iOS simulator](docs/pictures/demo_ios.png)
 
+## When to use it
+
+**A good choice for:**
+
+- Learning about errors and crashes your players meet, with what happened just before.
+- Crashes outside GML too, sent the next time the game starts, and kept on the device while offline.
+- Seeing how many games end without a crash in each version.
+
+**Better with something else:**
+
+- Bugs you can repeat on your own computer: GameMaker's Debugger shows them directly, with no account or server.
+- Only writing errors to a file or showing a message: the built-in exception_unhandled_handler is enough.
+- Counting levels, sales or how long people play: GMGameAnalytics is made for that.
+
 ## Try it
 
 1. `python test_server/pretend_sentry.py` (Python 3.8 or newer, nothing to install): a small server on your computer that takes reports like Sentry does.
