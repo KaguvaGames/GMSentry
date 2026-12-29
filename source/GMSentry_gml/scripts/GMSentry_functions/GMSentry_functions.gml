@@ -1,5 +1,5 @@
 // GMSentry: crash and error reports of a finished game, sent to a Sentry server (sentry.io or your own).
-// By Kaguva Games. Not made by Sentry and not connected with it: "Sentry" is a trademark of Functional Software, Inc.
+// By Kaguva. Not made by Sentry and not connected with it: "Sentry" is a trademark of Functional Software, Inc.
 //
 //     sentry_init("https://key@o1.ingest.sentry.io/123");      // the DSN of your project; nothing is sent before this line
 //
